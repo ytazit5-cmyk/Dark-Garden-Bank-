@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>❀ 么 𝔖𝔥𝔞𝔡𝔬𝔴 𝔊𝔞𝔯𝔡𝔢𝔫 么 ❀</title>
+<meta name="claude:search" content="A virtual-coin bank for a WhatsApp group, run by supervisors who appear by nickname in the history and act only after the owner accepts their request. Members are ranked by balance; supervisors give rewards, fines from the group rules and contest prizes. Coins buy title services: change a title, sabotage another member's title, a shield that protects a title, and reserving a title. A photo library keeps welcome and congratulation images to save and send. Arabic, gold bank-card header.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ff,#100e24);--ink:light-dark(#17142e,#f0eeff);--mut:light-dark(#5f5a80,#a9a4cc);--band:light-dark(#3b2bd6,#2a1ea8);--gold:#ffc83d;--card:light-dark(#fff,#1b1838);--line:light-dark(#e2def7,#2e2a55);--plus:light-dark(#0f8a4a,#4ade80);--minus:light-dark(#d02f2f,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select,textarea{font-size:16px;width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 12px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.pri{background:var(--band);color:#fff;border:0}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding-bottom:28px}
+.hrow{display:flex;align-items:center;gap:10px;padding-block:14px}
+.hrow h1{margin:0;font-size:clamp(21px,5.4vw,40px);line-height:1.2;direction:ltr;unicode-bidi:isolate;text-align:end;font-weight:800;flex:1;font-family:"Baloo Bhaijaan 2","Segoe UI Symbol","Noto Sans Math","Cambria Math",system-ui,sans-serif;overflow-wrap:anywhere}
+.hrow button{background:rgba(255,255,255,.15);color:#fff;border:0}
+.bank{position:relative;border-radius:24px;padding:22px;background:linear-gradient(135deg,#ffd76a,#ffb703);color:#2a1a00;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.bank svg.coin{position:absolute;inset-inline-end:-30px;top:-30px;width:150px;height:150px;opacity:.3}
+.bank .lbl{font-size:15px;font-weight:600;opacity:.8}
+.bank .tot{font-size:clamp(40px,9vw,64px);font-weight:800;line-height:1.05}
+.bank .tot small{font-size:20px;font-weight:600}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:15px}
+.stats b{display:block;font-size:22px}
+.virt{margin:10px 2px 0;font-size:14px;opacity:.85}
+</style>
+<header><div class="wrap">
+  <div class="hrow"><h1 id="gName">❀ 么 𝔖𝔥𝔞𝔡𝔬𝔴 𝔊𝔞𝔯𝔡𝔢𝔫 么 ❀</h1><button id="btnSet" hidden>الإعدادات</button></div>
+  <div class="bank">
+    <svg class="coin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff3c4" stroke="#b7791f" stroke-width="6"/><circle cx="50" cy="50" r="32" fill="none" stroke="#b7791f" stroke-width="4"/><path d="M50 30v40M40 40h16a6 6 0 0 1 0 12H44a6 6 0 0 0 0 12h16" fill="none" stroke="#b7791f" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="lbl">كل المال الموجود عند الأعضاء</div>
+    <div class="tot"><span id="tot" class="num">0</span> <small id="coinName">كوين</small></div>
+    <div class="stats">
+      <div><b id="sMem" class="num">0</b>عضو</div>
+      <div><b id="sWon" class="num">0</b>ربحوه</div>
+      <div><b id="sSpent" class="num">0</b>صرفوه أو دفعوه غرامات</div>
+    </div>
+  </div>
+  <p class="virt">عملة افتراضية للعب داخل الجروب، وليست مالا حقيقيا.</p>
+</div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+.tabs button{flex:none;border-radius:999px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding-block:16px 60px}
+#note{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:var(--card);color:var(--mut);font-size:15px}
+#note:empty{display:none}
+.bar{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bar h2{margin:0;font-size:24px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;text-align:start;width:100%}
+button.row{min-height:72px}
+.rank{width:30px;font-weight:800;font-size:20px;color:var(--mut);text-align:center;flex:none}
+.r1 .rank{color:#d99a00}.r2 .rank{color:#8a93a3}.r3 .rank{color:#b0642a}
+.face{width:52px;height:52px;flex:none}
+.who{flex:1}.who b{display:block;font-size:19px;line-height:1.2}.who span{font-size:14px;color:var(--mut)}
+.money{font-size:22px;font-weight:800}
+.neg{color:var(--minus)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-height:0}
+.item .face{width:80px;height:80px}
+.price{font-weight:800;color:#b7791f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:21px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;font-size:15px}
+.pills span{background:var(--bg);border-radius:999px;padding:2px 12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:3px 12px 3px 4px;font-size:15px}
+.chip .face{width:28px;height:28px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.tx{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.tx .d{flex:1;font-size:15px}.tx .d b{display:block;font-size:16px}
+.tx .t{font-size:13px;color:var(--mut)}
+.amt{font-weight:800;font-size:18px}
+.plus{color:var(--plus)}.minus{color:var(--minus)}
+.x{min-height:36px;padding:0 10px;font-size:14px;color:var(--minus)}
+.av{display:grid;place-items:center;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:24px;line-height:1}
+.chip .av{font-size:14px}
+.bdg{font-size:13px;padding:0 8px;border-radius:999px;font-weight:600}
+.bsh{background:color-mix(in srgb,var(--plus) 15%,transparent);color:var(--plus)}
+.bsb{background:color-mix(in srgb,var(--minus) 15%,transparent);color:var(--minus)}
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.svc>*{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:start;align-items:stretch;min-height:0}
+.svc b{font-size:20px}.svc p{margin:0;font-size:15px;color:var(--mut);flex:1}
+.svc svg{width:40px;height:40px}
+.sec{margin:24px 0 10px;font-size:20px}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cats button{border-radius:999px;min-height:38px}
+.cats button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.pic{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.pic a{display:block}.pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;background:var(--bg)}
+.pic b{font-size:15px;line-height:1.3;padding-inline:4px}
+.pic .acts button{flex:1;min-height:40px;padding:0 8px}
+</style>
+<nav><div class="wrap tabs" role="tablist">
+  <button role="tab" data-tab="mem" aria-selected="true">الأعضاء</button>
+  <button role="tab" data-tab="titles" aria-selected="false">الألقاب</button>
+  <button role="tab" data-tab="con" aria-selected="false">المسابقات</button>
+  <button role="tab" data-tab="pics" aria-selected="false">الصور</button>
+  <button role="tab" data-tab="rules" aria-selected="false">القوانين</button>
+  <button role="tab" data-tab="log" aria-selected="false">السجل</button>
+  <button role="tab" data-tab="staff" aria-selected="false">المشرفون</button>
+</div></nav>
+<main class="wrap">
+  <p id="note">جاري التحميل…</p>
+  <div id="view"></div>
+</main>
+
+<style>
+dialog{border:0;border-radius:24px;padding:0;width:min(520px,calc(100% - 20px));max-height:calc(100% - 20px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,6,40,.6)}
+dialog form,.db{padding:20px;display:flex;flex-direction:column;gap:12px}
+dialog h2{margin:0;font-size:24px;line-height:1.2}
+dialog label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:16px}
+.checks{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}
+.checks label{flex-direction:row;align-items:center;gap:10px;font-weight:400;background:var(--card);border-radius:12px;padding:6px 10px}
+.checks input{width:22px;min-height:22px;height:22px;flex:none}
+.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.err{color:var(--minus);margin:0;font-size:15px}.err:empty{display:none}
+.hint{font-size:14px;color:var(--mut);margin:0}
+.mhead{display:flex;gap:14px;align-items:center}
+.mhead .face{width:96px;height:96px}
+.mhead .av{font-size:46px}
+.mlab{font-weight:600;font-size:15px;color:var(--mut);margin-bottom:-4px}
+.big{font-size:38px;font-weight:800;line-height:1.1}
+.ma{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ma button{padding:0 6px}
+.ma .g{background:var(--plus);color:#fff;border:0}.ma .r{background:var(--minus);color:#fff;border:0}
+#toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:fit-content;max-width:90%;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast.show{opacity:1}
+</style>
+<dialog id="dForm"><form id="ff" novalidate><h2 id="ffT"></h2><div id="ffB" style="display:flex;flex-direction:column;gap:12px"></div><p class="err" id="ffE"></p><div class="btns"><button type="button" data-close>إلغاء</button><button type="submit" class="pri" id="ffGo">تأكيد</button></div></form></dialog>
+<dialog id="dMem"><div class="db" id="memB"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ---------- avatars ---------- */
+function hue(s){let h=0;for(const c of String(s))h=(h*31+c.codePointAt(0))%360;return h}
+function av(m){const n=String(m?.name||"?").trim();return `<span class="face av" style="--c:hsl(${hue(m?.id||n)} 62% 46%)">${esc([...n][0]||"?")}</span>`}
+
+/* ---------- state ---------- */
+let db=null,user=null,admin=false,editor=false,owner=false,uid=null,tab="mem",loaded=false;
+const STAFF=new Map();
+const nm=id=>STAFF.get(id)?.nick||"مشرف";
+let assets=null,dls=null,picCat="all";
+const M=new Map(),C=new Map(),PIC=new Map(),RU=new Map();let TX=[];
+let CFG={name:"❀ 么 𝔖𝔥𝔞𝔡𝔬𝔴 𝔊𝔞𝔯𝔡𝔢𝔫 么 ❀",coin:"كوين",start:100,prices:{}};
+const bal=new Map();
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>new Intl.NumberFormat("en-US").format(Math.round(n||0));
+const B=id=>bal.get(id)||0;
+const DEF={title:100,sab:200,shield:150,res:300,days:7};
+const P=k=>CFG.prices?.[k]??DEF[k];
+const shielded=m=>(+m?.shield||0)>Date.now();
+const normT=t=>String(t||"").trim().replace(/\s+/g," ").toLowerCase();
+const cleanT=t=>String(t||"").trim().replace(/\s+/g," ").slice(0,30);
+const resBy=t=>[...M.values()].find(x=>x.res&&normT(x.res)===normT(t));
+const dday=ms=>new Date(ms).toLocaleDateString("ar-MA",{day:"numeric",month:"long"});
+const tline=m=>`${m.title?esc(m.title):"بدون لقب"}${shielded(m)?' <span class="bdg bsh">محمي</span>':""}${m.sab?' <span class="bdg bsb">مخرب</span>':""}`;
+const K={reward:"مكافأة",fine:"غرامة",transfer:"تحويل",buy:"شراء",entry:"دخول مسابقة",prize:"جائزة مسابقة",bonus:"مكافأة الفوز",start:"هدية الانضمام",refund:"استرجاع",title:"تغيير اللقب",sab:"تخريب لقب",shield:"الدير على الاسم",res:"حجز اللقب"};
+function who(id){if(id==="bank")return "البنك";if(id?.startsWith("c:"))return C.get(id.slice(2))?.title||"مسابقة";return M.get(id)?.name||"عضو محذوف"}
+function ago(ms){const s=(Date.now()-ms)/1e3,rt=new Intl.RelativeTimeFormat("ar",{numeric:"auto"});
+  if(s<60)return rt.format(0,"second");if(s<3600)return rt.format(-Math.floor(s/60),"minute");if(s<86400)return rt.format(-Math.floor(s/3600),"hour");if(s<604800)return rt.format(-Math.floor(s/86400),"day");return new Date(ms).toLocaleDateString("ar-MA")}
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),2600)}
+function recalc(){bal.clear();for(const t of TX){const a=+t.a||0;bal.set(t.f,(bal.get(t.f)||0)-a);bal.set(t.t,(bal.get(t.t)||0)+a)}}
+const members=()=>[...M.values()].sort((a,b)=>B(b.id)-B(a.id)||a.name.localeCompare(b.name,"ar"));
+
+/* ---------- writes ---------- */
+async function addTx(f,t,a,k,n){await db.collection("tx").add({f,t,a:Math.round(a),k,n:n||"",at:Date.now(),by:uid||""})}
+async function setDoc(col,id,data){const {id:_,...rest}=data;await db.collection(col).doc(id).set(rest)}
+async function guard(fn){try{await fn();return true}catch(e){toast(e?.code==="quota_exceeded"?"المساحة امتلأت":"لم يتم الحفظ، حاول مرة أخرى");return false}}
+
+/* ---------- generic form ---------- */
+let formGo=null;
+function ask(title,fields,go,ok="تأكيد"){
+  $("#ffT").textContent=title;$("#ffE").textContent="";$("#ffGo").textContent=ok;
+  $("#ffB").innerHTML=fields.map(f=>{
+    if(f.type==="info")return `<p class="hint">${esc(f.text)}</p>`;
+    const lab=`<span>${esc(f.label)}</span>`;
+    if(f.type==="select")return `<label>${lab}<select name="${f.id}">${f.options.map(o=>`<option value="${esc(o.v)}"${o.v===f.value?" selected":""}>${esc(o.l)}</option>`).join("")}</select></label>`;
+    if(f.type==="checks")return `<div><div style="font-weight:600;margin-bottom:4px">${esc(f.label)}</div><div class="checks">${f.options.length?f.options.map(o=>`<label><input type="checkbox" name="${f.id}" value="${esc(o.v)}">${esc(o.l)}</label>`).join(""):`<p class="hint">لا أحد</p>`}</div></div>`;
+    if(f.type==="file")return `<label>${lab}<input name="${f.id}" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>`;
+    return `<label>${lab}<input name="${f.id}" ${f.type==="number"?'type="number" inputmode="numeric" min="0" step="1" dir="ltr"':'maxlength="60"'} value="${esc(f.value??"")}" placeholder="${esc(f.ph||"")}"></label>`;
+  }).join("");
+  formGo=go;$("#dForm").showModal();
+  const first=$("#ffB input:not([type=checkbox]),#ffB select");if(first)first.focus();
+}
+$("#ff").addEventListener("submit",async e=>{
+  e.preventDefault();const fd=new FormData(e.target),v={};
+  for(const [k,val] of fd.entries())v[k]=k in v?[].concat(v[k],val):val;
+  $$("#ffB .checks").forEach(c=>{const n=c.querySelector("input")?.name;if(n&&!Array.isArray(v[n]))v[n]=v[n]?[v[n]]:[]});
+  const go=$("#ffGo");go.disabled=true;
+  try{const err=await formGo(v);if(err)$("#ffE").textContent=err;else $("#dForm").close()}
+  catch{$("#ffE").textContent="لم يتم الحفظ، حاول مرة أخرى"}
+  go.disabled=false;
+});
+const amt=v=>{const n=Math.floor(+v);return Number.isFinite(n)&&n>0?n:0};
+
+/* ---------- views ---------- */
+function head(){
+  $("#gName").textContent=CFG.name||"❀ 么 𝔖𝔥𝔞𝔡𝔬𝔴 𝔊𝔞𝔯𝔡𝔢𝔫 么 ❀";document.title=CFG.name||"❀ 么 𝔖𝔥𝔞𝔡𝔬𝔴 𝔊𝔞𝔯𝔡𝔢𝔫 么 ❀";
+  $("#coinName").textContent=CFG.coin||"كوين";
+  let tot=0;for(const m of M.values())tot+=B(m.id);
+  let won=0,spent=0;for(const t of TX){if(["reward","prize","bonus","start"].includes(t.k))won+=+t.a;if(["fine","buy","entry","title","sab","shield","res"].includes(t.k))spent+=+t.a}
+  $("#tot").textContent=fmt(tot);$("#sMem").textContent=fmt(M.size);$("#sWon").textContent=fmt(won);$("#sSpent").textContent=fmt(spent);
+}
+const coin=()=>esc(CFG.coin||"كوين");
+const V={
+mem(){
+  const ms=members();
+  return `<div class="bar"><h2>ترتيب الأغنياء</h2>${admin?'<button class="pri" data-a="addMem">+ عضو جديد</button>':""}</div>
+  ${ms.length?`<div class="list">${ms.map((m,i)=>`<button class="row r${i+1}" data-a="mem" data-id="${esc(m.id)}"><span class="rank num">${i+1}</span>${av(m)}<span class="who"><b>${esc(m.name)}</b><span>${tline(m)}</span></span><span class="money num ${B(m.id)<0?"neg":""}">${fmt(B(m.id))}</span></button>`).join("")}</div>`
+  :`<div class="empty">لا يوجد أعضاء بعد.${admin?" أضف أعضاء الجروب ليبدأ اللعب.":""}</div>`}`;
+},
+con(){
+  const cs=[...C.values()].sort((a,b)=>(a.st==="open"?0:1)-(b.st==="open"?0:1)||b.at-a.at);
+  return `<div class="bar"><h2>المسابقات</h2>${admin?'<button class="pri" data-a="addCon">+ مسابقة جديدة</button>':""}</div>
+  ${cs.length?`<div class="list">${cs.map(c=>{const pot=B("c:"+c.id),ps=(c.pl||[]).filter(id=>M.has(id));
+    const st=c.st==="open"?"مفتوحة":c.st==="done"?"انتهت":"ألغيت";
+    return `<div class="card"><h3>${esc(c.title)}</h3>
+    <div class="pills"><span>${st}</span><span>الدخول: <b class="num">${fmt(c.fee)}</b></span><span>مكافأة البنك: <b class="num">${fmt(c.bonus)}</b></span><span>في الصندوق: <b class="num">${fmt(pot)}</b></span></div>
+    ${c.st==="done"&&c.win?`<div class="chip" style="align-self:flex-start">${av(M.get(c.win))}الفائز: ${esc(who(c.win))}</div>`:""}
+    <div class="chips">${ps.map(id=>`<span class="chip">${av(M.get(id))}${esc(M.get(id).name)}</span>`).join("")||'<span class="hint">لا مشاركين بعد</span>'}</div>
+    ${admin&&c.st==="open"?`<div class="acts"><button data-a="conAdd" data-id="${esc(c.id)}">أضف مشاركين</button><button class="pri" data-a="conWin" data-id="${esc(c.id)}">اختر الفائز</button><button class="x" data-a="conCancel" data-id="${esc(c.id)}">إلغاء وإرجاع المال</button></div>`:""}</div>`}).join("")}</div>`
+  :`<div class="empty">لا توجد مسابقات بعد.</div>`}`;
+},
+titles(){
+  const S=[["title","تغيير اللقب","يختار العضو لقبا جديدا لنفسه. لا يمكنه أخذ لقب محجوز لغيره.",'<path d="M8 30l20-20 6 6-20 20H8z" fill="#3b2bd6"/><path d="M26 12l6 6" stroke="#fff" stroke-width="2"/>'],
+   ["sab","تخريب لقب","يدفع العضو ليغير لقب عضو آخر إلى لقب مضحك. لا يعمل على من عنده درع.",'<path d="M20 4l4 12 12 2-10 6 4 12-10-8-10 8 4-12L4 18l12-2z" fill="#d02f2f"/>'],
+   ["shield","الدير على الاسم",`درع يحمي اللقب من التخريب لمدة ${P("days")} أيام.`,'<path d="M20 3l14 5v10c0 9-6 15-14 19C12 33 6 27 6 18V8z" fill="#0f8a4a"/><path d="M13 19l5 5 9-10" stroke="#fff" stroke-width="3" fill="none"/>'],
+   ["res","حجز اللقب","اللقب يصبح للعضو وحده: لا أحد يأخذه، وإذا خربوه يرجعه مجانا.",'<rect x="8" y="17" width="24" height="18" rx="4" fill="#b7791f"/><path d="M13 17v-5a7 7 0 0 1 14 0v5" stroke="#b7791f" stroke-width="4" fill="none"/>']];
+  const sh=[...M.values()].filter(shielded).sort((a,b)=>a.shield-b.shield);
+  const rs=[...M.values()].filter(m=>m.res);
+  const sabs=TX.filter(t=>t.k==="sab").sort((a,b)=>b.at-a.at).slice(0,10);
+  return `<div class="bar"><h2>الألقاب</h2></div>
+  <p class="hint" style="margin-bottom:10px">${admin?"اضغط على خدمة لتغيير سعرها. للشراء افتح العضو.":"لتشتري خدمة، اطلب من أحد المشرفين أن يخصمها من رصيدك."}</p>
+  <div class="svc">${S.map(([k,n,d,ic])=>`<${admin?"button":"div"} ${admin?`data-a="price" data-id="${k}"`:""}><svg viewBox="0 0 40 40" aria-hidden="true">${ic}</svg><b>${n}</b><p>${esc(d)}</p><span class="price num">${fmt(P(k))} ${coin()}</span></${admin?"button":"div"}>`).join("")}</div>
+  <h2 class="sec">المحميون الآن</h2>
+  ${sh.length?`<div class="list">${sh.map(m=>`<div class="row">${av(m)}<span class="who"><b>${esc(m.name)}</b><span>${m.title?esc(m.title):"بدون لقب"}</span></span><span class="bdg bsh">حتى ${esc(dday(m.shield))}</span></div>`).join("")}</div>`:'<p class="hint">لا أحد محمي الآن.</p>'}
+  <h2 class="sec">الألقاب المحجوزة</h2>
+  ${rs.length?`<div class="list">${rs.map(m=>`<div class="row">${av(m)}<span class="who"><b>${esc(m.res)}</b><span>لـ ${esc(m.name)}</span></span></div>`).join("")}</div>`:'<p class="hint">لا توجد ألقاب محجوزة.</p>'}
+  <h2 class="sec">آخر التخريبات</h2>
+  ${sabs.length?`<div class="list">${sabs.map(t=>txRow(t)).join("")}</div>`:'<p class="hint">لا تخريبات بعد.</p>'}`;
+},
+pics(){
+  const cats=["ترحيب","تهنئة","تحذير","أخرى"];
+  const ps=[...PIC.values()].filter(p=>picCat==="all"||p.cat===picCat).sort((a,b)=>b.at-a.at);
+  return `<div class="bar"><h2>صور الجروب</h2>${admin&&assets?'<button class="pri" data-a="addPic">+ صورة</button>':""}</div>
+  <p class="hint" style="margin-bottom:10px">اضغط حفظ لتنزل الصورة في هاتفك، ثم أرسلها في الواتساب.</p>
+  <div class="cats">${[["all","الكل"],...cats.map(c=>[c,c])].map(([v,l])=>`<button data-a="cat" data-id="${esc(v)}" aria-pressed="${picCat===v}">${esc(l)}</button>`).join("")}</div>
+  ${ps.length?`<div class="pics">${ps.map(p=>{const u="/_blob/"+encodeURIComponent(p.a||"");return `<div class="pic"><a href="${u}" target="_blank" rel="noopener"><img loading="lazy" src="${u}" alt="${esc(p.label||"")}"></a><b>${esc(p.label||p.cat||"")}</b><div class="acts">${dls?`<button class="pri" data-a="dlPic" data-id="${esc(p.id)}">حفظ</button>`:""}${admin?`<button class="x" data-a="delPic" data-id="${esc(p.id)}">حذف</button>`:""}</div></div>`}).join("")}</div>`
+  :`<div class="empty">لا توجد صور بعد.${admin?" أضف صور الترحيب والتهنئة ليجدها المشرفون بسرعة.":""}</div>`}`;
+},
+rules(){
+  const rs=[...RU.values()].sort((a,b)=>a.at-b.at);
+  return `<div class="bar"><h2>قوانين الجروب</h2>${admin?'<button class="pri" data-a="addRule">+ قانون</button>':""}</div>
+  ${rs.length?`<div class="list">${rs.map((r,i)=>`<div class="row"><span class="rank num">${i+1}</span><span class="who"><b>${esc(r.text)}</b><span>الغرامة: <b class="num">${fmt(r.fine)}</b> ${coin()}</span></span>${admin?`<button class="x" data-a="delRule" data-id="${esc(r.id)}">حذف</button>`:""}</div>`).join("")}</div>`:`<div class="empty">لا توجد قوانين بعد.</div>`}`;
+},
+staff(){
+  const ops={};for(const t of TX)if(t.by)ops[t.by]=(ops[t.by]||0)+1;
+  const all=[...STAFF.values()],stOf=x=>x.own?"ok":(x.st||"wait");
+  const wait=all.filter(x=>stOf(x)==="wait"),ok=all.filter(x=>stOf(x)==="ok").sort((a,b)=>(b.own?1:0)-(a.own?1:0)||(ops[b.id]||0)-(ops[a.id]||0)),off=all.filter(x=>stOf(x)==="off");
+  const row=(x,btns)=>`<div class="row"><span class="face av" style="--c:hsl(${hue(x.id)} 62% 46%)">${esc([...nm(x.id)][0])}</span><span class="who"><b>${esc(x.nick||"بدون لقب بعد")}${x.id===uid?" (أنت)":""}</b><span>${x.own?"صاحب التطبيق · ":""}${fmt(ops[x.id]||0)} عملية</span></span>${x.id===uid?`<button data-a="nick" data-id="${esc(x.id)}">لقبي</button>`:""}${owner&&x.id!==uid?btns:""}</div>`;
+  const B2=(a,id,l,c="")=>`<button class="${c}" data-a="${a}" data-id="${esc(id)}">${l}</button>`;
+  return `<div class="bar"><h2>المشرفون</h2></div>
+  <p class="hint" style="margin-bottom:12px">لا أحد يضيف أعضاء أو يعطي مالا أو يسحبه إلا من قبله صاحب التطبيق. ولقب المشرف يظهر بجانب كل عملية في السجل.</p>
+  ${!owner&&STAFF.get(uid)&&stOf(STAFF.get(uid))!=="ok"?`<h2 class="sec" style="margin-top:0">طلبك</h2><div class="list">${row(STAFF.get(uid),"")}</div><p class="hint" style="margin:8px 0 0">${stOf(STAFF.get(uid))==="off"?"ليست عندك صلاحية الإشراف.":"في انتظار قبول صاحب التطبيق."}</p><h2 class="sec">المشرفون الحاليون</h2>`:""}
+  ${owner&&wait.length?`<h2 class="sec" style="margin-top:0">طلبات الإشراف</h2><div class="list">${wait.map(x=>row(x,B2("staffOk",x.id,"اقبل","pri")+B2("staffOff",x.id,"ارفض","x"))).join("")}</div><h2 class="sec">المشرفون الحاليون</h2>`:""}
+  ${ok.length?`<div class="list">${ok.map(x=>row(x,B2("staffOff",x.id,"أوقف","x"))).join("")}</div>`:`<div class="empty">لا مشرفين بعد.</div>`}
+  ${off.length&&owner?`<h2 class="sec">الموقوفون والمرفوضون</h2><div class="list">${off.map(x=>row(x,B2("staffOk",x.id,"أعطه الإشراف","pri"))).join("")}</div>`:""}
+  ${owner?`<div class="card" style="margin-top:16px"><h3>كيف تعطي الإشراف لعضو؟</h3><ol style="margin:0;padding-inline-start:22px"><li>اطلب منه أن ينشئ حسابا في كلود ويرسل لك بريده.</li><li>افتح صفحة التطبيق، واضغط زر المشاركة، وادعه ببريده كمحرر.</li><li>عندما يفتح التطبيق، يختار لقبه ويظهر هنا في طلبات الإشراف.</li><li>اضغط اقبل. قبل ذلك لا يستطيع فعل أي شيء.</li></ol><p class="hint">إذا لم يعد مشرفا في الواتساب: اضغط أوقف هنا، ثم احذفه من زر المشاركة.</p></div>`:""}`;
+},
+log(){
+  const ts=[...TX].sort((a,b)=>b.at-a.at).slice(0,300);
+  return `<div class="bar"><h2>كل العمليات</h2></div>${ts.length?`<div class="list">${ts.map(t=>txRow(t)).join("")}</div>`:`<div class="empty">لا توجد عمليات بعد.</div>`}`;
+}};
+function txRow(t,focus){
+  const ext=x=>x==="bank"||x.startsWith("c:");
+  const sign=focus?(t.t===focus?"plus":"minus"):t.k==="transfer"?"":ext(t.f)?"plus":ext(t.t)?"minus":"";
+  const line=t.k==="transfer"?`${who(t.f)} ← ${who(t.t)}`:t.f==="bank"||t.f.startsWith("c:")?who(t.t):who(t.f);
+  return `<div class="tx"><span class="d"><b>${esc(K[t.k]||t.k)} · ${esc(line)}</b>${t.n?esc(t.n)+" · ":""}<span class="t">${esc(ago(t.at))}${t.by?" · بواسطة "+esc(nm(t.by)):""}</span></span><span class="amt num ${sign}">${sign==="plus"?"+":sign==="minus"?"−":""}${fmt(t.a)}</span>${admin&&!focus?`<button class="x" data-a="undo" data-id="${esc(t.id)}">إلغاء</button>`:""}</div>`;
+}
+function render(){
+  const me=STAFF.get(uid);admin=editor&&(owner||!!me?.own||me?.st==="ok");
+  recalc();head();
+  $("#note").textContent=!db?"سجل الدخول لترى البنك.":!loaded?"جاري التحميل…":admin?(uid&&STAFF.has(uid)&&!STAFF.get(uid).nick?"اختر لقبك كمشرف من قسم المشرفين، ليظهر في السجل بدل كلمة مشرف.":""):editor?(me?.st==="off"?"ليست عندك صلاحية الإشراف. تواصل مع صاحب التطبيق.":me&&!me.nick?"اختر لقبك من قسم المشرفين، ثم انتظر حتى يقبلك صاحب التطبيق.":"طلبك للإشراف وصل لصاحب التطبيق. انتظر حتى يقبلك."):"أنت تشاهد فقط. مشرفو الجروب وحدهم يضيفون الأعضاء والمال.";
+  if(db)$("#view").innerHTML=V[tab]();
+  $("#btnSet").hidden=!admin;
+  if(openMem&&$("#dMem").open)memView(openMem);
+}
+
+/* ---------- member dialog ---------- */
+let openMem=null;
+function memView(id){
+  const m=M.get(id);if(!m){$("#dMem").close();return}
+  const txs=TX.filter(t=>t.f===id||t.t===id).sort((a,b)=>b.at-a.at).slice(0,15);
+  $("#memB").innerHTML=`<div class="mhead">${av(m)}<div><h2>${esc(m.name)}</h2><div class="hint">${tline(m)}${shielded(m)?" · حتى "+esc(dday(m.shield)):""}${m.res?" · محجوز: "+esc(m.res):""}${m.sab?" · خربه "+esc(who(m.sab.by)):""}</div><div class="big num ${B(id)<0?"neg":""}">${fmt(B(id))} <small style="font-size:18px">${coin()}</small></div></div></div>
+  ${admin?`<div class="mlab">المال</div><div class="ma"><button class="g" data-m="reward">مكافأة</button><button class="r" data-m="fine">غرامة</button><button data-m="transfer">تحويل</button></div>
+  <div class="mlab">الألقاب</div><div class="ma"><button data-m="title">تغيير اللقب</button><button data-m="sab">تخريب لقب</button><button data-m="shield">الدير على الاسم</button><button data-m="res">حجز اللقب</button>${m.res&&m.title!==m.res?'<button data-m="restore">إرجاع المحجوز</button>':""}<button data-m="edit">تعديل الاسم</button></div>`:""}
+  <h2 style="font-size:19px">آخر العمليات</h2>
+  <div class="list">${txs.map(t=>txRow(t,id)).join("")||'<p class="hint">لا عمليات بعد</p>'}</div>
+  <div class="btns">${admin?'<button class="x" data-m="del">حذف العضو</button>':""}<button data-close-mem>إغلاق</button></div>`;
+}
+function showMem(id){openMem=id;memView(id);if(!$("#dMem").open)$("#dMem").showModal()}
+$("#memB").addEventListener("click",e=>{
+  if(e.target.closest("[data-close-mem]"))return $("#dMem").close();
+  const a=e.target.closest("[data-m]")?.dataset.m;if(!a||!admin)return;
+  const id=openMem,m=M.get(id);if(!m)return;
+  const others=members().filter(x=>x.id!==id).map(x=>({v:x.id,l:`${x.name} (${fmt(B(x.id))})`}));
+  if(a==="reward")ask(`مكافأة لـ ${m.name}`,[{id:"a",label:"المبلغ",type:"number"},{id:"n",label:"السبب",ph:"مثلا: ربح التحدي"}],async v=>{const n=amt(v.a);if(!n)return "اكتب مبلغا صحيحا";if(!await guard(()=>addTx("bank",id,n,"reward",v.n)))return "لم يتم الحفظ";toast("تمت المكافأة")});
+  if(a==="fine"){
+    const rs=[...RU.values()];
+    ask(`غرامة على ${m.name}`,[{id:"r",label:"القانون الذي خالفه",type:"select",options:[{v:"",l:"سبب آخر"},...rs.map(r=>({v:r.id,l:`${r.text} (${fmt(r.fine)})`}))]},{id:"a",label:"المبلغ (اتركه فارغا لغرامة القانون)",type:"number"},{id:"n",label:"ملاحظة",ph:"اختياري"}],async v=>{
+      const r=RU.get(v.r);const n=amt(v.a)||(r?+r.fine:0);if(!n)return "اكتب مبلغا أو اختر قانونا";
+      const note=[r?.text,v.n].filter(Boolean).join(" · ");
+      if(!await guard(()=>addTx(id,"bank",n,"fine",note)))return "لم يتم الحفظ";toast("تمت الغرامة")});
+  }
+  if(a==="transfer"){if(!others.length)return toast("لا يوجد أعضاء آخرون");
+    ask(`تحويل من ${m.name}`,[{id:"to",label:"إلى",type:"select",options:others},{id:"a",label:"المبلغ",type:"number"},{id:"n",label:"السبب",ph:"اختياري"}],async v=>{const n=amt(v.a);if(!n)return "اكتب مبلغا صحيحا";if(B(id)<n)return `رصيده لا يكفي: ${fmt(B(id))}`;if(!await guard(()=>addTx(id,v.to,n,"transfer",v.n)))return "لم يتم الحفظ";toast("تم التحويل")})}
+  const pay=(p)=>B(id)<p?`رصيده لا يكفي: ${fmt(B(id))} والثمن ${fmt(p)}`:"";
+  if(a==="title")ask(`لقب جديد لـ ${m.name}`,[{type:"info",text:`الثمن: ${fmt(P("title"))}. رصيده: ${fmt(B(id))}`},{id:"t",label:"اللقب الجديد",ph:"مثلا: ملك الجروب"}],async v=>{
+    const t=cleanT(v.t);if(t.length<2)return "اكتب اللقب";const r=resBy(t);if(r&&r.id!==id)return `هذا اللقب محجوز لـ ${r.name}`;
+    const e=pay(P("title"));if(e)return e;
+    if(!await guard(async()=>{await addTx(id,"bank",P("title"),"title",t);await setDoc("members",id,{...m,title:t,sab:null})}))return "لم يتم الحفظ";toast("مبروك اللقب الجديد")},"غير اللقب");
+  if(a==="sab"){if(!others.length)return toast("لا يوجد أعضاء آخرون");
+    const ts=members().filter(x=>x.id!==id).map(x=>({v:x.id,l:`${x.name}${x.title?" ("+x.title+")":""}${shielded(x)?" · محمي":""}`}));
+    ask(`${m.name} يخرب لقب…`,[{type:"info",text:`الثمن: ${fmt(P("sab"))}. رصيده: ${fmt(B(id))}`},{id:"to",label:"الضحية",type:"select",options:ts},{id:"t",label:"اللقب المخرب الجديد",ph:"مثلا: نائم الجروب"}],async v=>{
+      const tm=M.get(v.to);if(!tm)return "اختر عضوا";
+      if(shielded(tm))return `${tm.name} عنده الدير على الاسم حتى ${dday(tm.shield)}. لا يمكن تخريب لقبه.`;
+      const t=cleanT(v.t);if(t.length<2)return "اكتب اللقب المخرب";const r=resBy(t);if(r&&r.id!==tm.id)return `هذا اللقب محجوز لـ ${r.name}`;
+      const e=pay(P("sab"));if(e)return e;
+      if(!await guard(async()=>{await addTx(id,"bank",P("sab"),"sab",`${tm.name}: ${t}`);await setDoc("members",tm.id,{...tm,title:t,sab:{by:id,at:Date.now()}})}))return "لم يتم الحفظ";toast(`تم تخريب لقب ${tm.name}`)},"خرب اللقب");}
+  if(a==="shield"){const from=Math.max(Date.now(),+m.shield||0),until=from+P("days")*864e5;
+    ask(`الدير على الاسم لـ ${m.name}`,[{type:"info",text:`الثمن: ${fmt(P("shield"))}. رصيده: ${fmt(B(id))}`},{type:"info",text:`سيكون لقبه محميا من التخريب حتى ${dday(until)}.${shielded(m)?" الدرع الحالي سيمدد.":""}`}],async()=>{
+      const e=pay(P("shield"));if(e)return e;
+      if(!await guard(async()=>{await addTx(id,"bank",P("shield"),"shield",`حتى ${dday(until)}`);await setDoc("members",id,{...m,shield:until})}))return "لم يتم الحفظ";toast("لقبه محمي الآن")},"اشتر الدرع");}
+  if(a==="res"){
+    if(!m.title)return toast("ليس عنده لقب ليحجزه. غير لقبه أولا.");
+    if(m.sab)return toast("لقبه الحالي مخرب. غير لقبه أولا ثم احجزه.");
+    const r=resBy(m.title);if(r&&r.id!==id)return toast(`هذا اللقب محجوز لـ ${r.name}`);
+    if(m.res&&normT(m.res)===normT(m.title))return toast("لقبه محجوز من قبل.");
+    ask(`حجز اللقب: ${m.title}`,[{type:"info",text:`الثمن: ${fmt(P("res"))}. رصيده: ${fmt(B(id))}`},{type:"info",text:m.res?`سيحل محل لقبه المحجوز القديم: ${m.res}`:"لا أحد غيره يستطيع أخذ هذا اللقب، وإذا خربوه يرجعه مجانا."}],async()=>{
+      const e=pay(P("res"));if(e)return e;
+      if(!await guard(async()=>{await addTx(id,"bank",P("res"),"res",m.title);await setDoc("members",id,{...m,res:m.title})}))return "لم يتم الحفظ";toast("تم حجز اللقب")},"احجز");}
+  if(a==="restore")guard(()=>setDoc("members",id,{...m,title:m.res,sab:null})).then(ok=>ok&&toast("رجع لقبه المحجوز"));
+  if(a==="edit")ask("تعديل الاسم",[{id:"name",label:"الاسم",value:m.name}],async v=>{const n=String(v.name||"").trim().slice(0,30);if(n.length<2)return "اكتب اسما";if(!await guard(()=>setDoc("members",id,{...m,name:n})))return "لم يتم الحفظ"});
+  if(a==="del")ask(`حذف ${m.name}؟`,[{type:"info",text:"سيختفي من البنك ومن الترتيب. عملياته القديمة تبقى في السجل."}],async()=>{if(!await guard(()=>db.collection("members").doc(id).delete()))return "لم يتم الحذف";$("#dMem").close()},"احذف");
+});
+
+/* ---------- page actions ---------- */
+$("#view").addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==="mem")return showMem(id);
+  if(a==="nick"){if(id!==uid&&!owner)return;if(!editor)return;const s=STAFF.get(id)||{};
+    ask("لقب المشرف",[{type:"info",text:"هذا اللقب يظهر في السجل بدل الاسم الحقيقي."},{id:"n",label:"اللقب",value:s.nick||"",ph:"مثلا: ناروتو"}],async v=>{const n=cleanT(v.n);if(n.length<2)return "اكتب اللقب";
+      if([...STAFF.values()].some(x=>x.id!==id&&normT(x.nick)===normT(n)))return "هذا اللقب يستعمله مشرف آخر";
+      if(!await guard(()=>setDoc("staff",id,{...s,nick:n})))return "لم يتم الحفظ"},"احفظ");return}
+  if(!admin)return;
+  if(a==="addMem")ask("عضو جديد",[{id:"name",label:"الاسم",ph:"مثلا: علي"},{id:"g",label:"هدية الانضمام من البنك",type:"number",value:CFG.start??100}],async v=>{
+    const n=String(v.name||"").trim().slice(0,30);if(n.length<2)return "اكتب اسما";
+    if([...M.values()].some(x=>x.name===n))return "هذا الاسم موجود";
+    const ref=db.collection("members").doc(),g=amt(v.g);
+    if(!await guard(async()=>{await ref.set({name:n,title:"",res:"",shield:0,sab:null,at:Date.now()});if(g)await addTx("bank",ref.id,g,"start","")}))return "لم يتم الحفظ";toast("مرحبا "+n)},"أضف");
+  if(a==="addCon")ask("مسابقة جديدة",[{id:"t",label:"اسم المسابقة",ph:"مثلا: تحدي فري فاير"},{id:"f",label:"ثمن الدخول لكل مشارك",type:"number",value:0},{id:"b",label:"مكافأة إضافية من البنك للفائز",type:"number",value:0},{type:"info",text:"الفائز يأخذ كل أموال الدخول، زائد مكافأة البنك."}],async v=>{
+    const t=String(v.t||"").trim().slice(0,50);if(t.length<2)return "اكتب اسم المسابقة";
+    if(!await guard(()=>db.collection("contests").add({title:t,fee:Math.max(0,Math.floor(+v.f||0)),bonus:Math.max(0,Math.floor(+v.b||0)),pl:[],st:"open",win:"",at:Date.now()})))return "لم يتم الحفظ"},"أنشئ");
+  if(a==="conAdd"){const c=C.get(id);if(!c)return;
+    const opts=members().filter(m=>!(c.pl||[]).includes(m.id)).map(m=>({v:m.id,l:`${m.name} (${fmt(B(m.id))})`}));
+    ask(`مشاركون في ${c.title}`,[{type:"info",text:c.fee?`سيدفع كل مشارك ${fmt(c.fee)} للدخول.`:"الدخول مجاني."},{id:"p",label:"اختر المشاركين",type:"checks",options:opts}],async v=>{
+      const ids=v.p||[];if(!ids.length)return "اختر مشاركا واحدا على الأقل";
+      const poor=ids.filter(x=>B(x)<c.fee);if(poor.length)return "رصيد هؤلاء لا يكفي: "+poor.map(who).join("، ");
+      if(!await guard(async()=>{for(const x of ids)if(c.fee)await addTx(x,"c:"+id,c.fee,"entry",c.title);await setDoc("contests",id,{...c,pl:[...(c.pl||[]),...ids]})}))return "لم يتم الحفظ"},"أدخلهم");}
+  if(a==="conWin"){const c=C.get(id);if(!c)return;const ps=(c.pl||[]).filter(x=>M.has(x));if(!ps.length)return toast("أضف مشاركين أولا");
+    const pot=B("c:"+id);
+    ask(`الفائز في ${c.title}`,[{type:"info",text:`سيأخذ ${fmt(pot+c.bonus)} ${CFG.coin||"كوين"}.`},{id:"w",label:"الفائز",type:"select",options:ps.map(x=>({v:x,l:who(x)}))}],async v=>{
+      if(!await guard(async()=>{if(pot>0)await addTx("c:"+id,v.w,pot,"prize",c.title);if(c.bonus)await addTx("bank",v.w,c.bonus,"bonus",c.title);await setDoc("contests",id,{...c,st:"done",win:v.w})}))return "لم يتم الحفظ";toast("مبروك "+who(v.w))},"أعلن الفائز");}
+  if(a==="conCancel"){const c=C.get(id);if(!c)return;
+    ask(`إلغاء ${c.title}؟`,[{type:"info",text:"سيرجع لكل مشارك ما دفعه."}],async()=>{
+      const ents=TX.filter(t=>t.t==="c:"+id&&t.k==="entry");
+      if(!await guard(async()=>{for(const t of ents)await addTx("c:"+id,t.f,t.a,"refund",c.title);await setDoc("contests",id,{...c,st:"cancel"})}))return "لم يتم الحفظ"},"ألغ المسابقة");}
+  if(a==="cat"){picCat=id;render();return}
+  if(a==="dlPic")return dlPic(id);
+  if(a==="price"){const lab={title:"تغيير اللقب",sab:"تخريب لقب",shield:"الدير على الاسم",res:"حجز اللقب"}[id];
+    const f=[{id:"p",label:"السعر",type:"number",value:P(id)}];if(id==="shield")f.push({id:"d",label:"مدة الحماية بالأيام",type:"number",value:P("days")});
+    ask(`سعر ${lab}`,f,async v=>{const pr={...(CFG.prices||{}),[id]:Math.max(0,Math.floor(+v.p||0))};if(id==="shield")pr.days=Math.max(1,Math.floor(+v.d||7));if(!await guard(()=>saveCfg({prices:pr})))return "لم يتم الحفظ"})}
+  if(a==="addPic"){if(!assets)return toast("رفع الصور غير متاح لك");
+    ask("صورة جديدة",[{id:"f",label:"الصورة",type:"file"},{id:"l",label:"اسم الصورة",ph:"مثلا: ترحيب بالعضو الجديد"},{id:"c",label:"النوع",type:"select",options:["ترحيب","تهنئة","تحذير","أخرى"].map(x=>({v:x,l:x}))}],async v=>{
+      const f=v.f;if(!(f instanceof File)||!f.size)return "اختر صورة";if(f.size>10*1024*1024)return "الصورة كبيرة جدا";
+      if(!await isImage(f))return "هذا الملف ليس صورة";
+      $("#ffE").textContent="جاري الرفع…";
+      let up;try{up=await assets.upload(f)}catch(e){return e?.code==="unsupported_type"?e.message:"لم يتم رفع الصورة"}
+      if(!await guard(()=>db.collection("pics").add({a:up.id,label:String(v.l||"").trim().slice(0,50),cat:v.c||"أخرى",at:Date.now(),by:uid||""})))return "لم يتم الحفظ";toast("تمت إضافة الصورة")},"أضف");}
+  if(a==="delPic"){const p=PIC.get(id);if(!p)return;
+    ask("حذف هذه الصورة؟",[{type:"info",text:p.label||""}],async()=>{if(!await guard(()=>db.collection("pics").doc(id).delete()))return "لم يتم الحذف";try{await assets?.delete(p.a)}catch{}},"احذف");}
+  if(a==="addRule")ask("قانون جديد",[{id:"t",label:"القانون",ph:"مثلا: ممنوع السب في الجروب"},{id:"f",label:"الغرامة",type:"number"}],async v=>{
+    const t=String(v.t||"").trim().slice(0,80);if(t.length<3)return "اكتب القانون";
+    if(!await guard(()=>db.collection("rules").add({text:t,fine:Math.max(0,Math.floor(+v.f||0)),at:Date.now()})))return "لم يتم الحفظ"},"أضف");
+  if(a==="delRule")guard(()=>db.collection("rules").doc(id).delete());
+  if(a==="staffOk"||a==="staffOff"){if(!owner)return;const x=STAFF.get(id);if(!x)return;guard(()=>setDoc("staff",id,{...x,st:a==="staffOk"?"ok":"off"})).then(ok=>ok&&toast(a==="staffOk"?"أصبح مشرفا":"تم"));return}
+  if(a==="undo"){const t=TX.find(x=>x.id===id);if(!t)return;
+    ask("إلغاء هذه العملية؟",[{type:"info",text:`${K[t.k]||t.k}: ${fmt(t.a)}. سيرجع المال كما كان قبلها.`}],async()=>{if(!await guard(()=>db.collection("tx").doc(id).delete()))return "لم يتم الحذف";toast("تم الإلغاء")},"ألغ العملية");}
+});
+async function isImage(f){const b=new Uint8Array(await f.slice(0,12).arrayBuffer()),h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+  return h.startsWith("89504e47")||h.startsWith("ffd8ff")||h.startsWith("47494638")||(h.startsWith("52494646")&&h.slice(16,24)==="57454250")}
+async function dlPic(id){const p=PIC.get(id);if(!p||!dls)return;
+  try{const r=await fetch("/_blob/"+encodeURIComponent(p.a));if(!r.ok)throw 0;const b=await r.blob();
+    const ext=/png/.test(b.type)?"png":/gif/.test(b.type)?"gif":/webp/.test(b.type)?"webp":"jpg";
+    const nm=String(p.label||p.cat||"صورة").replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"")||"صورة";
+    await dls.save({filename:`${nm}.${ext}`,data:b});toast("تم الحفظ")}
+  catch(e){if(e?.code!=="declined")toast("تعذر الحفظ. افتح الصورة واضغط عليها مطولا لحفظها.")}}
+async function saveCfg(patch){const ref=db.doc("cfg/main"),s=await ref.get();const c=s.exists?structuredClone(s.data()):{};await ref.set({...c,...patch})}
+$("#btnSet").addEventListener("click",()=>ask("الإعدادات",[{id:"n",label:"اسم البنك أو الجروب",value:CFG.name},{id:"c",label:"اسم العملة",value:CFG.coin},{id:"s",label:"هدية الانضمام الافتراضية",type:"number",value:CFG.start??100}],async v=>{
+  const n=String(v.n||"").trim().slice(0,40),c=String(v.c||"").trim().slice(0,20);if(!n||!c)return "املأ الاسمين";
+  if(!await guard(()=>saveCfg({name:n,coin:c,start:Math.max(0,Math.floor(+v.s||0))})))return "لم يتم الحفظ"},"احفظ"));
+
+/* ---------- chrome ---------- */
+$$("[data-tab]").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;$$("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));render()}));
+$$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+$$("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+
+/* ---------- boot ---------- */
+render();
+(async()=>{
+  const [d,u,a,w]=await Promise.all(["db","user","assets","downloads"].map(n=>claude.use(n).catch(()=>null)));
+  db=d;user=u;assets=a;dls=w;
+  if(!db){render();return}
+  editor=(await user?.canEdit?.().catch(()=>false))??false;
+  owner=(await user?.isOwner?.().catch(()=>false))??false;
+  uid=await user?.id?.().catch(()=>null)??null;
+  let pending=7;const timer=setTimeout(()=>{if(!loaded){$("#note").textContent="تعذر الوصول إلى البيانات الآن. تحقق من الأنترنيت."}},10000);
+  const sub=(col,map)=>{let first=true;db.collection(col).onSnapshot(s=>{
+      map.clear();s.docs.forEach(x=>map.set(x.id,{...x.data(),id:x.id}));
+      if(first&&!s.metadata.fromCache){first=false;if(--pending===0){loaded=true;clearTimeout(timer)}}render()},()=>{});};
+  {let first=true;db.collection("staff").onSnapshot(s=>{STAFF.clear();s.docs.forEach(x=>STAFF.set(x.id,{...x.data(),id:x.id}));
+    if(first&&!s.metadata.fromCache){first=false;if(--pending===0){loaded=true;clearTimeout(timer)}
+      if(editor&&!owner&&uid&&!STAFF.get(uid)?.nick)setTimeout(()=>{if(!$("#dForm").open){const t=document.querySelector('[data-tab=staff]');t.click();t.scrollIntoView({inline:"center",block:"nearest"})}},300);
+      if(editor&&uid&&!STAFF.has(uid))db.collection("staff").doc(uid).set({at:Date.now(),nick:owner?"يوجي":"",st:owner?"ok":"wait",own:!!owner}).catch(()=>{})}
+    render()},()=>{})}
+  sub("members",M);sub("contests",C);sub("pics",PIC);sub("rules",RU);
+  let firstTx=true;db.collection("tx").onSnapshot(s=>{TX=s.docs.map(x=>({...x.data(),id:x.id}));
+    if(firstTx&&!s.metadata.fromCache){firstTx=false;if(--pending===0){loaded=true;clearTimeout(timer)}}render()},()=>{});
+  let firstCfg=true;db.doc("cfg/main").onSnapshot(s=>{if(s.exists)CFG={...CFG,...s.data()};
+    if(firstCfg&&!s.metadata.fromCache){firstCfg=false;if(--pending===0){loaded=true;clearTimeout(timer)}}render()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
